@@ -14,8 +14,8 @@ export default function NavBar( props: NavBarProps) {
     ]
     return (
         <nav style={{
-            backgroundColor: "#fde68a",
-            borderBottom: "1px solid #fcd34d",
+            backgroundColor: "#99f6e4",
+            borderBottom: "1px solid #5eead4",
             padding: "0 32px",
         }}>
             <ul style={{
@@ -33,7 +33,7 @@ export default function NavBar( props: NavBarProps) {
                                 style={{
                                     display: "block",
                                     padding: "12px 20px",
-                                    color: "#92400e",
+                                    color: "#115e59",
                                     textDecoration: "none",
                                     fontSize: "0.95rem",
                                     fontWeight: 500,
@@ -42,11 +42,11 @@ export default function NavBar( props: NavBarProps) {
                                     transition: "color 0.2s, border-color 0.2s",
                                 }}
                                 onMouseEnter={e => {
-                                    (e.currentTarget as HTMLAnchorElement).style.color = "#78350f";
-                                    (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = "#f59e0b";
+                                    (e.currentTarget as HTMLAnchorElement).style.color = "#134e4a";
+                                    (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = "#0d9488";
                                 }}
                                 onMouseLeave={e => {
-                                    (e.currentTarget as HTMLAnchorElement).style.color = "#92400e";
+                                    (e.currentTarget as HTMLAnchorElement).style.color = "#115e59";
                                     (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = "transparent";
                                 }}
                             >

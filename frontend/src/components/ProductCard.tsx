@@ -12,29 +12,29 @@ export default function ProductCard(props: ProductCardProps) {
     return (
         <article
             style={{
-                backgroundColor: "#fffde7",
-                border: "1px solid #fcd34d",
+                backgroundColor: "#f0fdfa",
+                border: "1px solid #5eead4",
                 borderRadius: "10px",
                 padding: "20px",
                 display: "flex",
                 flexDirection: "column",
                 gap: "8px",
-                boxShadow: "0 2px 8px rgba(245,158,11,0.1)",
+                boxShadow: "0 2px 8px rgba(13,148,136,0.1)",
                 transition: "border-color 0.2s, box-shadow 0.2s",
             }}
             onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = "#f59e0b";
-                (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 16px rgba(245,158,11,0.25)";
+                (e.currentTarget as HTMLElement).style.borderColor = "#0d9488";
+                (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 16px rgba(13,148,136,0.25)";
             }}
             onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = "#fcd34d";
-                (e.currentTarget as HTMLElement).style.boxShadow = "0 2px 8px rgba(245,158,11,0.1)";
+                (e.currentTarget as HTMLElement).style.borderColor = "#5eead4";
+                (e.currentTarget as HTMLElement).style.boxShadow = "0 2px 8px rgba(13,148,136,0.1)";
             }}
         >
-            <h2 style={{ margin: 0, fontSize: "1.1rem", color: "#78350f", fontWeight: 600 }}>
+            <h2 style={{ margin: 0, fontSize: "1.1rem", color: "#134e4a", fontWeight: 600 }}>
                 {props.name}
             </h2>
-            <p style={{ margin: 0, fontSize: "0.85rem", color: "#92400e" }}>
+            <p style={{ margin: 0, fontSize: "0.85rem", color: "#115e59" }}>
                 {props.supplier}
             </p>
             {props.description && (
@@ -43,7 +43,7 @@ export default function ProductCard(props: ProductCardProps) {
                 </p>
             )}
             <div style={{ marginTop: "auto", paddingTop: "12px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: "1.25rem", fontWeight: 700, color: "#b45309" }}>
+                <span style={{ fontSize: "1.25rem", fontWeight: 700, color: "#0f766e" }}>
                     {props.price.toFixed(2)} €
                 </span>
                 <span style={{

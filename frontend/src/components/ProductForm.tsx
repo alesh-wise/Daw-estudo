@@ -56,16 +56,16 @@ export default function ProductForm(props: ProductFormProps) {
     }
 
     const labelStyle: React.CSSProperties = {
-        color: "#78350f",
+        color: "#134e4a",
         fontWeight: 600,
         letterSpacing: "0.04em",
         minWidth: "100px",
     }
 
     const inputStyle: React.CSSProperties = {
-        backgroundColor: "#fefce8",
-        color: "#78350f",
-        border: "1px solid #f59e0b",
+        backgroundColor: "#f0fdfa",
+        color: "#134e4a",
+        border: "1px solid #0d9488",
         borderRadius: "6px",
         padding: "6px 12px",
         outline: "none",
@@ -76,8 +76,8 @@ export default function ProductForm(props: ProductFormProps) {
         <form
             onSubmit={handleSubmit}
             style={{
-                backgroundColor: "#fef9c3",
-                border: "1px solid #f59e0b",
+                backgroundColor: "#ccfbf1",
+                border: "1px solid #0d9488",
                 borderRadius: "10px",
                 padding: "24px",
                 marginBottom: "28px",
@@ -85,7 +85,7 @@ export default function ProductForm(props: ProductFormProps) {
                 flexDirection: "column",
             }}
         >
-            <h2 style={{ margin: "0 0 20px", color: "#92400e", fontSize: "1.1rem", fontWeight: 600, letterSpacing: "0.05em" }}>
+            <h2 style={{ margin: "0 0 20px", color: "#115e59", fontSize: "1.1rem", fontWeight: 600, letterSpacing: "0.05em" }}>
                 Novo Produto
             </h2>
 
@@ -136,8 +136,8 @@ export default function ProductForm(props: ProductFormProps) {
                 style={{
                     marginTop: "8px",
                     alignSelf: "flex-end",
-                    backgroundColor: "#d97706",
-                    color: "#fffbeb",
+                    backgroundColor: "#0d9488",
+                    color: "#f0fdfa",
                     border: "none",
                     borderRadius: "6px",
                     padding: "8px 24px",
