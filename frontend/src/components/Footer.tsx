@@ -7,11 +7,11 @@ export default function Footer() {
 
     return (
         <footer style={{
-            backgroundColor: "#1e1e2e",
-            borderTop: "2px solid #7c3aed",
+            backgroundColor: "#fef3c7",
+            borderTop: "2px solid #f59e0b",
             padding: "40px 32px 20px",
             marginTop: "auto",
-            color: "#c4b5fd",
+            color: "#92400e",
         }}>
             <div style={{
                 display: "flex",
@@ -22,7 +22,7 @@ export default function Footer() {
                 margin: "0 auto",
             }}>
                 <div>
-                    <h3 style={{ color: "#f1f5f9", margin: "0 0 12px", fontSize: "1.1rem", letterSpacing: "0.05em" }}>
+                    <h3 style={{ color: "#78350f", margin: "0 0 12px", fontSize: "1.1rem", letterSpacing: "0.05em" }}>
                         Product Store
                     </h3>
                     <p style={{ margin: 0, fontSize: "0.875rem", lineHeight: "1.6", maxWidth: "260px" }}>
@@ -31,7 +31,7 @@ export default function Footer() {
                 </div>
 
                 <div>
-                    <h3 style={{ color: "#f1f5f9", margin: "0 0 12px", fontSize: "1.1rem", letterSpacing: "0.05em" }}>
+                    <h3 style={{ color: "#78350f", margin: "0 0 12px", fontSize: "1.1rem", letterSpacing: "0.05em" }}>
                         Navegação
                     </h3>
                     <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -39,9 +39,9 @@ export default function Footer() {
                             <li key={link.label}>
                                 <a
                                     href={link.href}
-                                    style={{ color: "#c4b5fd", textDecoration: "none", fontSize: "0.9rem", transition: "color 0.2s" }}
-                                    onMouseEnter={e => (e.currentTarget as HTMLAnchorElement).style.color = "#f1f5f9"}
-                                    onMouseLeave={e => (e.currentTarget as HTMLAnchorElement).style.color = "#c4b5fd"}
+                                    style={{ color: "#92400e", textDecoration: "none", fontSize: "0.9rem", transition: "color 0.2s" }}
+                                    onMouseEnter={e => (e.currentTarget as HTMLAnchorElement).style.color = "#78350f"}
+                                    onMouseLeave={e => (e.currentTarget as HTMLAnchorElement).style.color = "#92400e"}
                                 >
                                     {link.label}
                                 </a>
@@ -51,7 +51,7 @@ export default function Footer() {
                 </div>
 
                 <div>
-                    <h3 style={{ color: "#f1f5f9", margin: "0 0 12px", fontSize: "1.1rem", letterSpacing: "0.05em" }}>
+                    <h3 style={{ color: "#78350f", margin: "0 0 12px", fontSize: "1.1rem", letterSpacing: "0.05em" }}>
                         Contacto
                     </h3>
                     <p style={{ margin: "0 0 6px", fontSize: "0.875rem" }}>📧 store@example.com</p>
@@ -60,7 +60,7 @@ export default function Footer() {
             </div>
 
             <div style={{
-                borderTop: "1px solid #3b1f6e",
+                borderTop: "1px solid #fcd34d",
                 marginTop: "32px",
                 paddingTop: "16px",
                 display: "flex",
@@ -71,10 +71,10 @@ export default function Footer() {
                 maxWidth: "1200px",
                 margin: "32px auto 0",
                 fontSize: "0.8rem",
-                color: "#7c6fa0",
+                color: "#b45309",
             }}>
                 <span>© {new Date().getFullYear()} Product Store. Todos os direitos reservados.</span>
-                <span>Made by <strong style={{ color: "#c4b5fd" }}>Alesh</strong></span>
+                <span>Made by <strong style={{ color: "#92400e" }}>Alesh</strong></span>
             </div>
         </footer>
     )

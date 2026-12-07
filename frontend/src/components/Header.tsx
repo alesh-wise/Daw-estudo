@@ -7,16 +7,16 @@ export default function Header() {
             alignItems: "center",
             gap: "16px",
             padding: "16px 32px",
-            backgroundColor: "#1e1e2e",
-            borderBottom: "2px solid #7c3aed",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
+            backgroundColor: "#fef3c7",
+            borderBottom: "2px solid #f59e0b",
+            boxShadow: "0 2px 8px rgba(245,158,11,0.15)",
         }}>
             <img src={logo} alt="logo" width={60} height={60}
-                style={{ borderRadius: "50%", border: "2px solid #7c3aed" }} />
+                style={{ borderRadius: "50%", border: "2px solid #f59e0b" }} />
             <h1 style={{
                 margin: 0,
                 fontSize: "1.75rem",
-                color: "#f1f5f9",
+                color: "#78350f",
                 letterSpacing: "0.05em",
             }}>Product Store!</h1>
         </header>

@@ -4,45 +4,46 @@ interface ProductCardProps {
     stock: number,
     price: number,
     supplier: string,
-    description?: string
+    description?: string| undefined,
+    onAddToCart?: () => void
 }
 
 export default function ProductCard(props: ProductCardProps) {
     return (
         <article
             style={{
-                backgroundColor: "#1e1e2e",
-                border: "1px solid #3b1f6e",
+                backgroundColor: "#fffde7",
+                border: "1px solid #fcd34d",
                 borderRadius: "10px",
                 padding: "20px",
                 display: "flex",
                 flexDirection: "column",
                 gap: "8px",
-                boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
+                boxShadow: "0 2px 8px rgba(245,158,11,0.1)",
                 transition: "border-color 0.2s, box-shadow 0.2s",
             }}
             onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = "#7c3aed";
-                (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 16px rgba(124,58,237,0.25)";
+                (e.currentTarget as HTMLElement).style.borderColor = "#f59e0b";
+                (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 16px rgba(245,158,11,0.25)";
             }}
             onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = "#3b1f6e";
-                (e.currentTarget as HTMLElement).style.boxShadow = "0 2px 8px rgba(0,0,0,0.3)";
+                (e.currentTarget as HTMLElement).style.borderColor = "#fcd34d";
+                (e.currentTarget as HTMLElement).style.boxShadow = "0 2px 8px rgba(245,158,11,0.1)";
             }}
         >
-            <h2 style={{ margin: 0, fontSize: "1.1rem", color: "#f1f5f9", fontWeight: 600 }}>
+            <h2 style={{ margin: 0, fontSize: "1.1rem", color: "#78350f", fontWeight: 600 }}>
                 {props.name}
             </h2>
-            <p style={{ margin: 0, fontSize: "0.85rem", color: "#c4b5fd" }}>
+            <p style={{ margin: 0, fontSize: "0.85rem", color: "#92400e" }}>
                 {props.supplier}
             </p>
             {props.description && (
-                <p style={{ margin: 0, fontSize: "0.85rem", color: "#94a3b8", lineHeight: 1.4 }}>
+                <p style={{ margin: 0, fontSize: "0.85rem", color: "#78716c", lineHeight: 1.4 }}>
                     {props.description}
                 </p>
             )}
             <div style={{ marginTop: "auto", paddingTop: "12px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: "1.25rem", fontWeight: 700, color: "#7c3aed" }}>
+                <span style={{ fontSize: "1.25rem", fontWeight: 700, color: "#b45309" }}>
                     {props.price.toFixed(2)} €
                 </span>
                 <span style={{
@@ -56,6 +57,7 @@ export default function ProductCard(props: ProductCardProps) {
                     Stock: {props.stock}
                 </span>
             </div>
+            <button onClick = {props.onAddToCart}> Adicionar ao carrinho </button>
         </article>
     )
 }

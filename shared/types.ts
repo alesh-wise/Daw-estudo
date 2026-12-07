@@ -15,7 +15,7 @@ export interface Product{
     stock: number,
     supplier: string,
     category: ProductCategory,
-    description?: string
+    description?: string | undefined
 }
 
 export type UserRole = "admin" | "customer"

@@ -1,4 +1,8 @@
-export default function NavBar() {
+interface NavBarProps {
+    cartCount: number
+}
+
+export default function NavBar( props: NavBarProps) {
     interface NavLink {
         label: string,
         href: string
@@ -10,8 +14,8 @@ export default function NavBar() {
     ]
     return (
         <nav style={{
-            backgroundColor: "#16162a",
-            borderBottom: "1px solid #3b1f6e",
+            backgroundColor: "#fde68a",
+            borderBottom: "1px solid #fcd34d",
             padding: "0 32px",
         }}>
             <ul style={{
@@ -29,7 +33,7 @@ export default function NavBar() {
                                 style={{
                                     display: "block",
                                     padding: "12px 20px",
-                                    color: "#c4b5fd",
+                                    color: "#92400e",
                                     textDecoration: "none",
                                     fontSize: "0.95rem",
                                     fontWeight: 500,
@@ -38,15 +42,15 @@ export default function NavBar() {
                                     transition: "color 0.2s, border-color 0.2s",
                                 }}
                                 onMouseEnter={e => {
-                                    (e.currentTarget as HTMLAnchorElement).style.color = "#f1f5f9";
-                                    (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = "#7c3aed";
+                                    (e.currentTarget as HTMLAnchorElement).style.color = "#78350f";
+                                    (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = "#f59e0b";
                                 }}
                                 onMouseLeave={e => {
-                                    (e.currentTarget as HTMLAnchorElement).style.color = "#c4b5fd";
+                                    (e.currentTarget as HTMLAnchorElement).style.color = "#92400e";
                                     (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = "transparent";
                                 }}
                             >
-                                {link.label}
+                                {link.label === "Catálogo" ? `${link.label} (${props.cartCount})` : link.label}
                             </a>
                         </li>
                     ))
