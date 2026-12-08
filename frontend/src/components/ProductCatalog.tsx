@@ -2,18 +2,16 @@ import { ProductCategory } from '../../../shared/types'
 import type { Product } from '../../../shared/types'
 import ProductCard from './ProductCard'
 import { useState, useEffect } from 'react'
-import ProductForm from './ProductForm'
-export default function ProductCatalog() {
+interface ProductCatalogprops {
+    addToCart: () => void
+}
+export default function ProductCatalog(props: ProductCatalogprops) {
 
     const [products, setProducts] = useState<Product[]>([])
     const [isLoading, setIsLoading] = useState<boolean>(true)
-    const [error, setError] = useState<string | null>("funcemina")
-    const [authToken, setAuthToken] = useState<string>("")
-    useEffect(() => {
+    const [error, setError] = useState<string | null>()
+ useEffect(() => {
         fetchProducts();
-        
-        register()
-        login();
     }, [])
 
     async function fetchProducts() {
@@ -33,78 +31,17 @@ export default function ProductCatalog() {
         }
 
     }
-    async function register() {
-        try {
+   
 
-            const response = await fetch('/auth/register', {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    name: "Professor Web",
-                    email: "professor@bookstore.com",
-                    password: "senha_secreta_ebk",
-                    role: "admin",
-                })
-            })
-
-        } catch (error: any) {
-            console.error("Error de ligação com o servidor", error.message)
-        }
-    }
-    async function login() {
-        try {
-            const response = await fetch('/auth/login', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(
-                    {
-                        email: "professor@bookstore.com",
-                        password: "senha_secreta_ebk"
-                    }
-                )
-            })
-            const loginData = await response.json()
-            if (loginData.ok) {
-                console.log("Login efetuado com sucesso")
-                setAuthToken(loginData.token)
-            } else {
-                console.error("Falha")
-            }
-        } catch (error: any) {
-            console.error("[Dev Check] Erro de ligação de segurança:", error.message);
-
-        }
-    }
-
-    async function onAddProduct(newProduct: Omit<Product, 'id'>) {
-        const response = await fetch("/api/products", {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer ${authToken}'
-            },
-            body: JSON.stringify(newProduct)
-        })
-
-        if (!response.ok) {
-            const body = await response.json().catch(() => null)
-            throw new Error(body?.message ?? `Erro: ${response.status}`);
-        }
-
-        await fetchProducts()
-    }
 
     const categoryOptions = Object.values(ProductCategory).filter(v => !isNaN(Number(v))) as number[]
 
     const [searchTerm, setSearchTerm] = useState<string>("")
-    console.log(searchTerm)
     const [selectedCategory, setSelectedCategory] = useState("ALL")
 
     return (
         <>
-            {isLoading && <h1>" A carregar o catálogo de livros
+            {isLoading && <h1>" A carregar o catálogo de produtos
                 ..." </h1>}
 
             {error &&
@@ -126,8 +63,7 @@ export default function ProductCatalog() {
                     }}>
                         Catálogo
                     </h1>
-                    <ProductForm onAddProduct={onAddProduct} />
-                    <section style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "20px" }}>
+ <section style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "20px" }}>
                         <label style={{ color: "#134e4a", fontWeight: 600, letterSpacing: "0.04em" }}> Produto desejado: </label>
                         <input
                             type="text"
@@ -171,10 +107,10 @@ export default function ProductCatalog() {
                     }}>
                         {products.filter(p => {
                             const matchCategory = selectedCategory === "ALL" || p.category === Number(selectedCategory)
-                            return matchCategory && p.name.toLowerCase().includes(searchTerm)
+                            return matchCategory && p.name.toLowerCase().includes(searchTerm.toLowerCase())
                         })
                             .map((p) => (
-                                <ProductCard key={p.id} {...p} />
+                                <ProductCard key={p.id} {...p} onAddToCart= {props.addToCart}/>
                             ))}
                     </div>
                 </section>

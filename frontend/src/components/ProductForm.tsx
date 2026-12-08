@@ -105,12 +105,12 @@ export default function ProductForm(props: ProductFormProps) {
 
             <div style={fieldStyle}>
                 <label style={labelStyle}>Price:</label>
-                <input style={inputStyle} type="text" value={price} onChange={e => (setPrice(Number(e.target.value)))}/>
+                <input style={inputStyle} type="number" min="0" value={price} onChange={e => (setPrice(Number(e.target.value)))}/>
             </div>
 
             <div style={fieldStyle}>
                 <label style={labelStyle}>Stock:</label>
-                <input style={inputStyle} type="text" value={stock} onChange={e => (setStock(Number(e.target.value)))}/>
+                <input style={inputStyle} type="number" min="0" value={stock} onChange={e => (setStock(Number(e.target.value)))}/>
             </div>
 
             <div style={fieldStyle}>
