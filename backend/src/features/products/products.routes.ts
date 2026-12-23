@@ -12,8 +12,6 @@ import {
 const router = Router();
 const productsRepository = new ProductsRepository();
 
-// NOTA: Vamos buscar/escrever todo o repositório de livros aquando da manipulação
-// TODO: GET /api/products para listar todo o catálogo de livros com status 200(tratar erros com status 500)... como feito no Lab 2
 router.get("/products", async (req: Request, res: Response) => {
   try {
     const products = await productsRepository.getAll();
@@ -24,7 +22,6 @@ router.get("/products", async (req: Request, res: Response) => {
   return;
 });
 
-// TODO: GET /api/Product/:id para obter um livro específico por ID (retornar status 404 se não for encontrado)
 router.get("/products/:id", async (req: Request, res: Response) => {
   try {
     const productId = req.params.id;
@@ -44,8 +41,6 @@ router.get("/products/:id", async (req: Request, res: Response) => {
   }
 });
 
-// TODO: POST /api/products para criar um livro no catálogo com validação de campos obrigatórios; status 201 Created, 400 se campos em falta e 500 se erro de escrita
-// TODO: Intercetar a rota POST /books com o middleware validateSchema(bookValidationSchema) antes do handler principal
 router.post(
   "/products",
   authenticateToken,
@@ -76,8 +71,6 @@ router.post(
   },
 );
 
-// TODO: PUT /api/product/:id para atualizar dados de um livro existente.Atualização parcial com status 200, 404 livro não encontrado e 500 se erro de escrita...
-// TODO: Intercetar a rota PUT /books/:id com o middleware validateSchema(bookValidationSchema) antes do handler principal
 router.put(
   "/products/:id",
   authenticateToken,
@@ -85,7 +78,6 @@ router.put(
   validateSchema(productValidationSchema),
   async (req: Request, res: Response) => {
     try {
-      // Atualização seletiva dos campos do livro (depois de obter todos os livros do repositório, e verificar se o índice existe)
       const productId = req.params.id;
       if (!productId) {
         return res
@@ -123,8 +115,6 @@ router.put(
   },
 );
 
-// Escrever todos os livros
-// TODO: DELETE /api/Product/:id para remover um livro do catálogo (retornar status 200 ou 204 No Content no sucesso)
 router.delete(
   "/products/:id",
   authenticateToken,
@@ -150,8 +140,6 @@ router.delete(
   },
 );
 
-// TODO: GET /api/events do canal Server-Sent Events (SSE) integrado ao
-// Express(definir cabeçalhos res.writeHead, temporizador setInterval a cada 5s e limpeza com req.on('close'))
 router.get("/events", (req: Request, res: Response) => {
   res.writeHead(200, {
     "content-type": "text/event-stream",

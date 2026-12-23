@@ -44,19 +44,16 @@ export class ProductsRepository {
   ];
 
   constructor() {
-    // TODO: Inicializar a instância do Datastore apontando para o ficheiro 'books.db' com autoload: true
     this.db = new DataStore({
       filename: path.join(process.cwd(), "products.db"),
       autoload: true,
     });
-    // TODO: Iniciar a sementeira automatizada de dados chamando método adicional this.seedIfNeeded()
     this.seedIfNeeded().catch((err) =>
       console.error("Erro ao semear dados: " + err.message),
     );
   }
 
   private async seedIfNeeded(): Promise<void> {
-    // TODO: Verificar a contagem de documentos ou efetuar db.find({})
     const count = await new Promise<number>((resolve, reject) => {
       this.db.count({}, (err, total) => {
         if (err) {
@@ -66,7 +63,6 @@ export class ProductsRepository {
       });
     });
 
-    // TODO: Se a coleção estiver vazia, inserir os seedBooks usando db.insert
     if (count === 0) {
       await new Promise<void>((resolve, reject) => {
         this.db.insert(
@@ -82,12 +78,7 @@ export class ProductsRepository {
     }
   }
 
-  /**
-   * Lê todos os livros armazenados em ProdcutsCategorys.json de forma assíncrona.
-   */
-
   public async getAll(): Promise<Product[]> {
-    // TODO: Wrap do método db.find({}, ...) numa Promise compatível comasync/await
     return new Promise((resolve, reject) => {
       this.db.find({}, (err: Error, data: Product[]) => {
         if (err) reject(err);
@@ -97,7 +88,6 @@ export class ProductsRepository {
   }
 
   public async getById(id: string): Promise<Product | null> {
-    // TODO: Wrap do método db.findOne({ _id: id }, ...) ou pesquisa equivalente numa Promise
     return new Promise((resolve, reject) => {
       this.db.findOne({ _id: id }, (err: Error | null, docs: any) => {
         if (err) reject(err);
@@ -123,7 +113,6 @@ export class ProductsRepository {
     id: string,
     productData: Partial<Product>,
   ): Promise<Product | null> {
-    // TODO: Wrap do método db.update({ _id: id }, { $set: bookData }, {}, ...) numa Promise
     return new Promise((resolve, reject) => {
       this.db.update(
         { _id: id },
@@ -144,7 +133,6 @@ export class ProductsRepository {
   }
 
   public async delete(id: string): Promise<boolean> {
-    // TODO: Wrap do método db.remove({ _id: id }, {}, ...) numa Promise e devolver true se removido com sucesso
     return new Promise<boolean>((resolve, reject) => {
       this.db.remove(
         { _id: id },
