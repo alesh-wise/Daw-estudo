@@ -11,7 +11,7 @@ export default function AdminPage(props: AdminPageprops) {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': 'Bearer ${authToken}'
+                    'Authorization': `Bearer ${props.authToken}`
                 },
                 body: JSON.stringify(newProduct)
             })

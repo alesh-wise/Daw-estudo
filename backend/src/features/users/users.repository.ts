@@ -32,12 +32,10 @@ export class UsersRepository {
    */
   public async getByEmail(email: string): Promise<User | null> {
     return new Promise((resolve, reject) => {
-      // TODO: Envolver o método db.findOne({ email }, ...) numa Promise
       this.db.findOne(
         { email: email },
         (err: Error | null, doc: UserDoc | null) => {
           if (err) reject(err);
-          // TODO: Devolver o utilizador encontrado ou null caso não exista
           else resolve(doc ? this.toUser(doc) : null);
         },
       );
