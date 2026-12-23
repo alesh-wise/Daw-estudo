@@ -54,6 +54,7 @@ Aplicação full-stack para gerir o catálogo de uma loja alimentar:
 ├── backend/
 │   └── src/
 │       ├── app.ts                      # configuração do Express e middlewares
+│       ├── config.ts                   # chave usada nos tokens JWT
 │       ├── server.ts                   # arranque do servidor (porta 3000)
 │       ├── middlewares/
 │       │   ├── auth.middleware.ts      # verificação do JWT e do papel
@@ -121,7 +122,7 @@ npm run build
 
 | Variável | Descrição |
 | --- | --- |
-| `JWT_SECRET` | Chave usada para assinar e verificar os tokens. Deve ser definida: os valores por omissão da rota de login e do middleware são diferentes (ver *Pontos em aberto*). |
+| `JWT_SECRET` | Chave usada para assinar e verificar os tokens. Opcional em desenvolvimento, onde é usado um valor por omissão; fora disso deve ser sempre definida. |
 
 ## API
 
@@ -135,8 +136,8 @@ URL base: `http://localhost:3000/api`
 | `PUT` | `/products/:id` | Atualiza um produto | admin | 200, 400, 401, 403, 404, 500 |
 | `DELETE` | `/products/:id` | Remove um produto | admin | 204, 401, 403, 404, 500 |
 | `GET` | `/events` | Stream SSE de notificações de vendas | público | 200 |
-| `POST` | `/auth/auth/register` | Regista um utilizador (ver *Pontos em aberto*) | público | 201, 400 |
-| `POST` | `/auth/auth/login` | Devolve um JWT válido durante 15 minutos (ver *Pontos em aberto*) | público | 200, 401, 500 |
+| `POST` | `/auth/register` | Regista um utilizador | público | 201, 400, 409, 500 |
+| `POST` | `/auth/login` | Devolve um JWT válido durante 15 minutos | público | 200, 401, 500 |
 
 Os endpoints de admin exigem o cabeçalho `Authorization: Bearer <token>`.
 
@@ -175,6 +176,16 @@ curl http://localhost:3000/api/products
 # Obter um produto pelo id
 curl http://localhost:3000/api/products/pdt-001
 
+# Registar um administrador (o frontend ainda não tem página de registo)
+curl -X POST http://localhost:3000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Admin","email":"admin@example.com","password":"admin123","role":"admin"}'
+
+# Iniciar sessão e obter o token
+curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@example.com","password":"admin123"}'
+
 # Criar um produto (exige um token de admin)
 curl -X POST http://localhost:3000/api/products \
   -H "Content-Type: application/json" \
@@ -193,14 +204,9 @@ Um corpo inválido devolve `400` com a lista de erros do Ajv.
 
 ## Pontos em aberto
 
-Como é um repositório de estudo, ficaram algumas coisas por acabar. As cinco primeiras impedem, para já, o início de sessão e a criação de produtos:
+Como é um repositório de estudo, ficaram algumas coisas por acabar:
 
-- A página `/login` não abre: os `<input>` têm conteúdo entre as etiquetas, o que o React não permite.
-- As rotas de autenticação ficam em `/api/auth/auth/...` (prefixo repetido), mas o frontend chama `/api/auth/login`.
-- O registo nunca responde: falta um `await` em `usersRepository.getByEmail`, por isso nenhuma conta é criada.
-- Sem `JWT_SECRET` definido, o login assina os tokens com uma chave e o middleware verifica-os com outra.
-- O `AdminPage` envia o texto literal `${authToken}` em vez do token (usa plicas em vez de *template literal*).
-- O registo aceita o `role` enviado pelo cliente, ou seja, qualquer pessoa se poderia registar como `admin`.
+- O registo aceita o `role` enviado pelo cliente, ou seja, qualquer pessoa se pode registar como `admin`.
 - O feed SSE ainda não é mostrado no frontend; só se vê com `curl`.
 - O `npm run build` do backend e do frontend gera os ficheiros `.js` ao lado do código-fonte, porque falta o `outDir`/`noEmit` nos `tsconfig.json`.
 

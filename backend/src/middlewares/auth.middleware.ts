@@ -1,7 +1,8 @@
 import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import type { UserRole } from "../../../shared/types.js";
-const JWT_SECRET = process.env.JWT_SECRET || "chave_secreta_book_store_2026";
+import { JWT_SECRET } from "../config.js";
+
 export interface AuthenticatedRequest extends Request {
   user?: {
     id: string;

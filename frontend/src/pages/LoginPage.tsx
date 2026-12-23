@@ -47,13 +47,13 @@ export default function LoginPage( props: Loginprops) {
                 <label>Email: </label>
                 <input type="text" value={email} onChange={
                     (e) => { setEmail(e.target.value) }
-                }> </input>
+                } />
             </div>
             <div>
                 <label>Password: </label>
                 <input type="password" value={password} onChange={
                     (e) => { setPassword(e.target.value) }
-                }> </input>
+                } />
             </div>
             <button type="submit"> Submeter</button>
         </form>
